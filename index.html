@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة أملاك الدولة - المساعد الرقمي</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #0284c7;
+            --bg: #f8fafc;
+            --text: #1e293b;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: right;
+            transition: all 0.2s;
+            box-sizing: border-box;
+        }
+        .btn:hover {
+            border-color: var(--secondary);
+            background-color: #f0f9ff;
+        }
+        .answer-box {
+            display: none;
+            background-color: #f0f9ff;
+            border-right: 4px solid var(--secondary);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .complaint-form {
+            display: none;
+            margin-top: 15px;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .submit-btn {
+            background-color: #22c55e;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .submit-btn:hover { background-color: #16a34a; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏛 إدارة أملاك الدولة</h1>
+    <p class="subtitle">المساعد الرقمي لخدمة المواطنين واستفساراتهم</p>
+
+    <!-- الأزرار الرئيسية -->
+    <button class="btn" onclick="showAnswer('tasaloh')">🏛 الاستفسار عن التصالح</button>
+    <div id="tasaloh" class="answer-box">الأوراق المطلوبة للتصالح: صورة بطاقة الرقم القومي، طلب تصالح، نموذج 3، ورسم كروكي للموقع. مواعيد التقديم يومياً بالمركز التكنولوجي.</div>
+
+    <button class="btn" onclick="showAnswer('tanazul')">🤝 طلبات التنازل</button>
+    <div id="tanazul" class="answer-box">لإجراء التنازل: يجب حضور الطرفين (المتنازل والمتنازل إليه) مع تقديم عقود الملكية وإثبات الشخصية، وسداد الرسوم المقررة بالخزينة.</div>
+
+    <button class="btn" onclick="showAnswer('bayaa')">💰 طلبات البيوع</button>
+    <div id="bayaa" class="answer-box">الاستعلام عن البيوع والمشتروات يتطلب تقديم رقم الطلب ورقم القطعة بمكتب خدمة المواطنين لمراجعة موقفها المالي والقانوني.</div>
+
+    <button class="btn" onclick="showAnswer('mazarea')">🌾 مزارع سمكية</button>
+    <div id="mazarea" class="answer-box">تجديد أو طلب تراخيص المزارع السمكية يتطلب موافقة هيئة الثروة السمكية، وتقديم إيصال سداد مستحقات أملاك الدولة عن العام الحالي.</div>
+
+    <button class="btn" onclick="showAnswer('tahseel')">💳 التحصيل والمدفوعات</button>
+    <div id="tahseel" class="answer-box">يمكنكم سداد المستحقات في قسم التحصيل في إدارة أملاك الدولة</div>
+
+    <button class="btn" onclick="showAnswer('times')">📅 مواعيد وأيام العمل</button>
+    <div id="times" class="answer-box">نعمل من الإثنين إلى الخميس، من الساعة 8:30 صباحاً وحتى الساعة 2:30 ظهراً. الجمعة والسبت و الأحد إجازة رسمية.</div>
+
+    <button class="btn" onclick="showForm()">⚠️ تقديم شكوى / استفسار آخر</button>
+    
+    <!-- فورم الشكاوى -->
+    <div id="complaintForm" class="complaint-form">
+        <form id="sheetdb-form" action="https://sheetdb.io/api/v1/lxuvyv1sxvdoq" method="POST">
+            <label>الاسم بالكامل:</label>
+            <input type="text" name="data[الاسم]" required>
+            
+            <label>رقم الهاتف:</label>
+            <input type="tel" name="data[الهاتف]" required>
+            
+            <label>تفاصيل الشكوى أو الطلب:</label>
+            <textarea name="data[الشكوى]" rows="4" required></textarea>
+            
+            <button type="submit" class="submit-btn">إرسال الشكوى</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function showAnswer(id) {
+        // إخفاء كل الإجابات والفورم أولاً
+        document.querySelectorAll('.answer-box').forEach(el => el.style.display = 'none');
+        document.getElementById('complaintForm').style.display = 'none';
+        
+        // إظهار الإجابة المطلوبة
+        document.getElementById(id).style.display = 'block';
+    }
+
+    function showForm() {
+        document.querySelectorAll('.answer-box').forEach(el => el.style.display = 'none');
+        document.getElementById('complaintForm').style.display = 'block';
+    }
+
+    // لتشغيل إرسال الفورم لـ Google Sheets بدون إنعاش الصفحة
+    const form = document.getElementById('sheetdb-form');
+    form.addEventListener("submit", e => {
+        e.preventDefault();
+        fetch(form.action, {
+            method : "POST",
+            body: new FormData(document.getElementById("sheetdb-form")),
+        }).then(
+            response => response.json()
+        ).then((html) => {
+            alert('تم تسجيل شكوتك بنجاح وسيتواصل معك الموظف المختص.');
+            form.reset();
+            document.getElementById('complaintForm').style.display = 'none';
+        });
+    });
+</script>
+
+</body>
+</html>
